@@ -152,15 +152,22 @@ const PDFGenerator = () => {
             <Card className="p-6 bg-white shadow-lg border border-gray-200">
               <h2 className="text-xl font-semibold mb-4 text-black flex items-center gap-2">
                 <Eye className="w-5 h-5 text-orange-600" />
-                Live Preview
+                Live Preview (Scaled)
               </h2>
               <div className="bg-gray-50 border-2 border-gray-200 rounded-lg overflow-hidden">
                 <div
-                  className="overflow-y-auto overflow-x-auto"
+                  className="overflow-y-auto"
                   style={{ maxHeight: '600px' }}
                 >
-                  <div ref={previewRef} className="bg-white" style={{ width: 'max-content', minWidth: '100%' }}>
-                    <PDFPreview data={quotationData} />
+                  <div style={{ 
+                    transform: 'scale(0.6)', 
+                    transformOrigin: 'top left',
+                    width: '960px',
+                    marginBottom: '-40%'
+                  }}>
+                    <div ref={previewRef} className="bg-white">
+                      <PDFPreview data={quotationData} />
+                    </div>
                   </div>
                 </div>
               </div>
