@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, Phone, Mail, Star, Calendar, Users, Clock, CheckCircle2 } from 'lucide-react';
-import QRCode from 'qrcode.react';
+import { QRCodeSVG } from 'qrcode.react';
 
 const PDFPreview = ({ data }) => {
   if (!data) return null;
