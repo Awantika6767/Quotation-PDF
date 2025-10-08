@@ -259,9 +259,11 @@ export const generateQuotationPDF = async (data) => {
       pdf.text(descLines.slice(0, 1), actX + 10, activityY + 17);
       
       // Badge
-      pdf.setFillColor(activity.type === 'included' ? 255 : 255, activity.type === 'included' ? 245 : 220, activity.type === 'included' ? 235 : 220);
+      const badgeFillColor = activity.type === 'included' ? [255, 245, 235] : [255, 220, 220];
+      const badgeTextColor = activity.type === 'included' ? orange : red;
+      pdf.setFillColor(...badgeFillColor);
       pdf.roundedRect(actX + actWidth - 25, activityY + 3, 20, 5, 1, 1, 'F');
-      pdf.setTextColor(activity.type === 'included' ? ...orange : ...red);
+      pdf.setTextColor(...badgeTextColor);
       pdf.setFontSize(7);
       pdf.setFont('helvetica', 'bold');
       pdf.text(activity.type === 'included' ? 'Included' : 'Optional', actX + actWidth - 15, activityY + 6.5, { align: 'center' });
