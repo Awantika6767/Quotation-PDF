@@ -92,15 +92,9 @@ export const generateQuotationPDF = async (data) => {
   pdf.setFont('helvetica', 'bold');
   pdf.text('Reserve Now', cardX + 25, cardY + 28, { align: 'center' });
   
-  // Orange ribbon (triangle)
+  // Orange corner accent
   pdf.setFillColor(...orange);
-  pdf.setDrawColor(...orange);
-  const ribbonPath = [
-    { x: pageWidth - 30, y: 0 },
-    { x: pageWidth, y: 0 },
-    { x: pageWidth, y: 30 }
-  ];
-  pdf.lines([[30, 0], [0, 30], [-30, -30]], pageWidth - 30, 0, [1, 1], 'F');
+  pdf.rect(pageWidth - 20, 0, 20, 20, 'F');
   
   // ========== PAGE 2: TRIP OVERVIEW ==========
   pdf.addPage();
