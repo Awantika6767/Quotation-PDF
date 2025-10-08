@@ -351,7 +351,7 @@ const PDFPreview = ({ data }) => {
               </p>
             </div>
             <div className="text-center">
-              <QRCode value={`https://traveego.com/pay/${data.bookingRef}`} size={100} />
+              <QRCodeSVG value={`https://traveego.com/pay/${data.bookingRef}`} size={100} />
               <p className="text-xs text-gray-600 mt-2">Scan to Pay</p>
             </div>
           </div>
