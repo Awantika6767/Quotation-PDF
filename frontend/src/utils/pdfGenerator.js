@@ -295,7 +295,7 @@ export const generateQuotationPDF = async (data) => {
     `${data.pricing.currency} ${item.total.toLocaleString()}`
   ]);
   
-  pdf.autoTable({
+  autoTable(pdf, {
     startY: yPos,
     head: [['Item', 'Qty', 'Unit Price', 'Total']],
     body: tableData,
