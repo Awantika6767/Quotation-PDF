@@ -156,10 +156,10 @@ const PDFGenerator = () => {
               </h2>
               <div className="bg-gray-50 border-2 border-gray-200 rounded-lg overflow-hidden">
                 <div
-                  className="overflow-y-auto"
+                  className="overflow-y-auto overflow-x-auto"
                   style={{ maxHeight: '600px' }}
                 >
-                  <div ref={previewRef} className="bg-white">
+                  <div ref={previewRef} className="bg-white" style={{ width: 'max-content', minWidth: '100%' }}>
                     <PDFPreview data={quotationData} />
                   </div>
                 </div>
