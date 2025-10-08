@@ -410,7 +410,7 @@ const PDFPreview = ({ data }) => {
 
         <div className="flex justify-center gap-6">
           <div className="bg-white text-center p-8 rounded-lg shadow-xl">
-            <QRCode value={`https://traveego.com/book/${data.bookingRef}`} size={120} />
+            <QRCodeSVG value={`https://traveego.com/book/${data.bookingRef}`} size={120} />
             <p className="text-black font-bold mt-4 text-lg">Scan to Book Now</p>
           </div>
         </div>
