@@ -40,7 +40,7 @@ const PDFPreview = ({ data }) => {
 
           <div className="text-center">
             <div className="bg-white p-3 rounded-full inline-block mb-2" style={{ border: '4px solid #FF6A00' }}>
-              <QRCode value={`https://traveego.com/book/${data.bookingRef}`} size={80} />
+              <QRCodeSVG value={`https://traveego.com/book/${data.bookingRef}`} size={80} />
             </div>
             <p className="text-white text-sm">Scan to Book</p>
             <div className="mt-4 bg-white bg-opacity-90 rounded-lg px-6 py-4">
