@@ -36,47 +36,8 @@ const PDFGenerator = () => {
   const generatePDF = async () => {
     setIsGenerating(true);
     try {
-      const element = previewRef.current;
-      
-      // Capture the full element
-      const canvas = await html2canvas(element, {
-        scale: 1.5,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: 960,
-        windowWidth: 960,
-      });
-
-      const imgData = canvas.toDataURL('image/jpeg', 0.95);
-      
-      // Create PDF with A4 dimensions
-      const pdf = new jsPDF({
-        orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4',
-      });
-
-      const pageWidth = 210; // A4 width in mm
-      const pageHeight = 297; // A4 height in mm
-      const imgWidth = pageWidth;
-      const imgHeight = (canvas.height * pageWidth) / canvas.width;
-      
-      let heightLeft = imgHeight;
-      let position = 0;
-
-      // Add first page
-      pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-      heightLeft -= pageHeight;
-
-      // Add additional pages if content is longer
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight, undefined, 'FAST');
-        heightLeft -= pageHeight;
-      }
-
+      // Generate text-based PDF
+      const pdf = await generateQuotationPDF(quotationData);
       pdf.save(`quotation-${quotationData.bookingRef || 'document'}.pdf`);
       
       toast({
