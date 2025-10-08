@@ -38,35 +38,32 @@ const PDFGenerator = () => {
     setIsGenerating(true);
     try {
       const element = previewRef.current;
+      
+      // Capture the element with better settings
       const canvas = await html2canvas(element, {
         scale: 2,
         useCORS: true,
         logging: false,
         backgroundColor: '#ffffff',
+        width: element.scrollWidth,
+        height: element.scrollHeight,
+        windowWidth: element.scrollWidth,
+        windowHeight: element.scrollHeight,
       });
 
       const imgData = canvas.toDataURL('image/png');
       const pdf = new jsPDF({
         orientation: 'portrait',
-        unit: 'mm',
-        format: 'a4',
+        unit: 'px',
+        format: [canvas.width, canvas.height],
+        compress: true,
       });
 
-      const imgWidth = 210;
-      const pageHeight = 297;
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      let heightLeft = imgHeight;
-      let position = 0;
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
 
-      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-
-      while (heightLeft >= 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
-        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-      }
+      // Add image to fit the PDF page
+      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
 
       pdf.save(`quotation-${quotationData.bookingRef || 'document'}.pdf`);
       
@@ -75,6 +72,7 @@ const PDFGenerator = () => {
         description: "PDF downloaded successfully!",
       });
     } catch (error) {
+      console.error('PDF Generation Error:', error);
       toast({
         title: "Error",
         description: "Failed to generate PDF. Please try again.",
