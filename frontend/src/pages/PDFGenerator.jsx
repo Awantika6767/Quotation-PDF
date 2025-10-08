@@ -36,19 +36,26 @@ const PDFGenerator = () => {
   const generatePDF = async () => {
     setIsGenerating(true);
     try {
+      console.log('Starting PDF generation...');
+      console.log('Quotation data:', quotationData);
+      
       // Generate text-based PDF
       const pdf = await generateQuotationPDF(quotationData);
+      console.log('PDF generated, saving...');
+      
       pdf.save(`quotation-${quotationData.bookingRef || 'document'}.pdf`);
       
+      console.log('PDF saved successfully');
       toast({
         title: "Success",
         description: "PDF downloaded successfully!",
       });
     } catch (error) {
       console.error('PDF Generation Error:', error);
+      console.error('Error stack:', error.stack);
       toast({
         title: "Error",
-        description: "Failed to generate PDF. Please try again.",
+        description: `Failed: ${error.message}`,
         variant: "destructive",
       });
     } finally {
