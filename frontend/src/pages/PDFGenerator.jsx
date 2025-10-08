@@ -6,7 +6,8 @@ import { Download, FileText, Edit3, Eye } from 'lucide-react';
 import { mockQuotationData } from '../mock';
 import PDFPreview from '../components/PDFPreview';
 import { toast } from '../hooks/use-toast';
-import { generateQuotationPDF } from '../utils/pdfGenerator';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 const PDFGenerator = () => {
   const [jsonInput, setJsonInput] = useState(JSON.stringify(mockQuotationData, null, 2));
